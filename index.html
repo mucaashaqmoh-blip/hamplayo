@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hambalyo — Digital Wedding Message Wall</title>
+    <meta name="description" content="U reeb hambalyo iyo dardaaran qaali ah arooska cusub.">
+    <!-- Google Fonts: Cormorant Garamond for elegant serif, Inter for clean body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <span class="wedding-motif">✦ ❁ ✦</span>
+            <h1>Hambalyo</h1>
+            <p class="subtitle">Darbiga Hambalyada Arooska</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Input Form Section (Stationery Letterpad) -->
+        <section class="desk-section" aria-labelledby="form-title">
+            <div class="letterpad-card">
+                <div class="letterpad-border">
+                    <h2 id="form-title">Qor Hambalyadaada</h2>
+                    <p class="form-instruction">La wadaag lamaanaha cusub dardaaran iyo hambalyo ka timid wadnahaaga.</p>
+                    
+                    <form id="message-form" novalidate>
+                        <!-- Guest Name -->
+                        <div class="input-group">
+                            <label for="guest-name">Magacaaga <span class="required">*</span></label>
+                            <input 
+                                type="text" 
+                                id="guest-name" 
+                                name="guest-name" 
+                                placeholder="Tusaale: Axmed Cali" 
+                                required 
+                                maxlength="50"
+                                autocomplete="off"
+                            >
+                            <span class="error-msg" id="name-error" aria-live="polite"></span>
+                        </div>
+
+                        <!-- Relationship Badges -->
+                        <div class="input-group">
+                            <label id="relationship-label">Xiriirka Lamaanaha <span class="required">*</span></label>
+                            <div class="relationship-badges" role="radiogroup" aria-labelledby="relationship-label">
+                                <button type="button" class="badge-btn" role="radio" aria-checked="false" data-value="Waalid">
+                                    <span class="badge-dot"></span> Waalid
+                                </button>
+                                <button type="button" class="badge-btn" role="radio" aria-checked="false" data-value="Walal">
+                                    <span class="badge-dot"></span> Walal
+                                </button>
+                                <button type="button" class="badge-btn" role="radio" aria-checked="false" data-value="Saaxib">
+                                    <span class="badge-dot"></span> Saaxib
+                                </button>
+                                <button type="button" class="badge-btn" role="radio" aria-checked="false" data-value="Xiriir">
+                                    <span class="badge-dot"></span> Xiriir
+                                </button>
+                                <button type="button" class="badge-btn" role="radio" aria-checked="false" data-value="Macallin">
+                                    <span class="badge-dot"></span> Macallin
+                                </button>
+                                <button type="button" class="badge-btn" role="radio" aria-checked="false" data-value="Jaar">
+                                    <span class="badge-dot"></span> Jaar
+                                </button>
+                            </div>
+                            <input type="hidden" id="relationship-tag" name="relationship-tag" required>
+                            <span class="error-msg" id="tag-error" aria-live="polite"></span>
+                        </div>
+
+                        <!-- Message Text -->
+                        <div class="input-group">
+                            <div class="label-row">
+                                <label for="guest-message">Farriintaada <span class="required">*</span></label>
+                                <span class="char-count" id="char-counter">0 / 500</span>
+                            </div>
+                            <textarea 
+                                id="guest-message" 
+                                name="guest-message" 
+                                placeholder="Halkan ku qor hambalyadaada iyo dardaarankaaga..." 
+                                required 
+                                maxlength="500"
+                                rows="6"
+                            ></textarea>
+                            <span class="error-msg" id="message-error" aria-live="polite"></span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="submit-btn" id="submit-button">
+                            <span>Daabac Hambalyada</span>
+                            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Messages Board Section (Stationery Cards Wall) -->
+        <section class="wall-section" aria-labelledby="wall-title">
+            <div class="wall-header">
+                <h2 id="wall-title">Darbiga Farriimaha</h2>
+                <div class="wall-stats" id="wall-stats">Farriimaha: <span id="message-count">0</span></div>
+            </div>
+
+            <!-- Wall Grid -->
+            <div class="cards-grid" id="cards-grid" aria-live="polite">
+                <!-- Message cards will be dynamically rendered here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">✉</div>
+                <p>Darbiga weli farriin kuma jirto. Noqo qofkii ugu horreeyay ee hambalyo reeba!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Fullscreen Canvas for Celebration (Confetti) -->
+    <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Hambalyo. Waxaa loo habeeyay arooska oo farxad leh. ✦</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
